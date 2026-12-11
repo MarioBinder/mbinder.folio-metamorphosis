@@ -29,11 +29,23 @@ Lade die Konfiguration mit `hyprctl reload` neu und öffne Folio. [Hyprland-Fens
 ## Bedienung
 
 - Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Markiere eine oder mehrere Dateien und wähle im Rechtsklickmenü **Mit Metamorphosis konvertieren**. Auf Englisch heißt der Eintrag **Convert with Metamorphosis**. Die konvertierten Dateien landen neben den Originalen.
-- Beim Öffnen eines Folio-Fensters erscheint der Orb mit 16 logischen Pixeln Abstand rechts und vertikal mittig auf derselben Arbeitsfläche. Er zieht direkt mit, wenn du Folio an der Titelleiste oder mit **Super + linker Maustaste** verschiebst. Am Bildschirmrand bleibt der Orb im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
+- Beim Öffnen eines Folio-Fensters erscheint der Orb auf derselben Arbeitsfläche an seiner gespeicherten Position. Standardmäßig sitzt er mit 16 logischen Pixeln Abstand rechts und vertikal mittig. Er zieht direkt mit, wenn du Folio an der Titelleiste oder mit **Super + linker Maustaste** verschiebst. Am Bildschirmrand bleibt der Orb im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
 - Öffne **Metamorphosis** im App-Launcher oder wähle im Tray-Menü **Drop dock**. Ziehe eine Datei aus Folio auf das Dock. In der geprüften Omarchy-Konfiguration kannst du dabei **Shift + Super + die linke Maustaste** halten. Der Ring öffnet sich beim Darüberziehen. Halte den Zeiger über **Convert**, **Tools** oder **Actions**, um den Ring zu wechseln. Lass über der gewünschten Aktion los.
 - Halte den Zeiger über **More**, um beim Ziehen weiterzublättern. Du kannst die Datei auch auf **More** ablegen und anschließend eine Aktion anklicken. **Terminal** öffnet Omarchys Standardterminal im Ordner der Datei.
 
 Reagiert der Ring nicht mehr, beende Metamorphosis im Tray-Menü über **Quit** und starte es erneut aus dem Launcher.
+
+## Größe und Position des Orbs
+
+- Ziehe den ruhenden Orb mit **Super + rechter Maustaste**, um seine Größe zu ändern. Er bleibt quadratisch und misst mindestens 320 × 320 logische Pixel. Der Konvertierungsring kann sich größer öffnen. Danach kehrt der Orb zu seiner Ruhegröße zurück.
+- Ziehe den Orb mit **Super + linker Maustaste**, um seine Position relativ zu Folio zu ändern. Von dort aus folgt er dem Fenster weiter. Am Bildschirmrand passt sich die Position an den nutzbaren Bereich an.
+
+Sobald du loslässt, speichert der Orb seine neue Größe oder Position. Beim nächsten Öffnen übernimmt er die gespeicherten Werte. Die Dateien liegen unter `${XDG_STATE_HOME:-$HOME/.local/state}/morph/`.
+
+- `omarchy-dock-size` speichert die Ruhegröße als einzelne Ganzzahl.
+- `omarchy-dock-position` speichert Seite, Abstand und vertikalen Versatz relativ zu Folio.
+
+Zum Zurücksetzen schließe Folio und den Orb und lösche die Datei der jeweiligen Einstellung. Lade Hyprland mit `hyprctl reload` neu und öffne Folio wieder.
 
 ## Aussehen des Docks
 
@@ -58,6 +70,7 @@ Beende Metamorphosis und führe im geklonten Repository diese Befehle aus.
 ```bash
 git pull --ff-only
 bash install.sh
+hyprctl reload
 ```
 
 Launcher und Folio-Integration behalten ihre Pfade. Der Installer verwendet die im Repository hinterlegte Metamorphosis-Version samt Prüfsumme.

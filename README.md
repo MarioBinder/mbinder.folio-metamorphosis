@@ -29,11 +29,23 @@ Run `hyprctl reload` and open Folio. [Hyprland window rules](https://wiki.hypr.l
 ## Use
 
 - In Folio, press `F5` to refresh the context menu, then select one or more files. Right-click and choose **Convert with Metamorphosis**. Pick an output format. Converted files appear beside the originals.
-- Opening a Folio window shows the dock 16 logical pixels to its right, centered vertically on the same workspace. The dock follows as you drag Folio by the title bar or with **Super + left mouse button**. At the screen edge it stays within the usable screen area. If you close the Folio window beside the dock, the dock moves to another open Folio window. Closing the last Folio window hides the dock.
+- Opening a Folio window shows the dock at its saved position on the same workspace. By default it sits 16 logical pixels to the right, centered vertically. The dock follows as you drag Folio by the title bar or with **Super + left mouse button**. At the screen edge it stays within the usable screen area. If you close the Folio window beside the dock, the dock moves to another open Folio window. Closing the last Folio window hides the dock.
 - Open **Metamorphosis** from the app launcher, or choose **Drop dock** in its tray menu. Drag a file from Folio onto the dock. On the tested Omarchy configuration, you can hold **Shift + Super + left mouse button** while dragging. The ring opens as you drag over it. Hover over **Convert**, **Tools** or **Actions** to switch rings, then release on the operation you want.
 - Hover over **More** to turn the page while dragging. You can also drop on **More** and then click an operation. **Terminal** opens Omarchy's default terminal in the file's folder.
 
 If the ring stops responding, choose **Quit** in the tray menu and reopen Metamorphosis from the launcher.
+
+## Dock size and position
+
+- Hold **Super + right mouse button** and drag the idle dock to resize it. It stays square with a minimum size of 320 × 320 logical pixels. The format picker can open larger and the dock returns to your idle size afterward.
+- Hold **Super + left mouse button** on the dock and drag it to change its position relative to Folio. The dock follows Folio from that position. At the screen edge, placement adjusts to the usable area.
+
+The dock saves the new size or position as soon as you finish dragging and restores it the next time it opens. The files are in `${XDG_STATE_HOME:-$HOME/.local/state}/morph/`.
+
+- `omarchy-dock-size` stores the idle size as a single integer.
+- `omarchy-dock-position` stores the side, gap and vertical offset relative to Folio.
+
+To reset either setting, close Folio and the dock, then remove the corresponding file. Run `hyprctl reload` and reopen Folio.
 
 ## Dock appearance
 
@@ -58,6 +70,7 @@ Quit Metamorphosis, then run these commands from the clone.
 ```bash
 git pull --ff-only
 bash install.sh
+hyprctl reload
 ```
 
 The launcher and Folio integration keep the same paths. The installer uses the Metamorphosis version and checksum pinned in the checkout.

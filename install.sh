@@ -7,6 +7,7 @@ appimage="Metamorphosis_${version}_amd64.AppImage"
 source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/dock" && pwd)"
 app_dir="${MORPH_INSTALL_DIR:-$HOME/.local/opt/metamorphosis}"
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/morph"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/morph"
 data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 plugin_dir="$data_dir/folio/plugins/metamorphosis"
 
@@ -40,7 +41,7 @@ if [[ ! -x "$app_dir/$version/AppRun" ]]; then
     mv -T -- "$staging/squashfs-root" "$app_dir/$version"
 fi
 
-mkdir -p "$app_dir/bin" "$config_dir" "$plugin_dir/i18n" "$data_dir/applications"
+mkdir -p "$app_dir/bin" "$config_dir" "$state_dir" "$plugin_dir/i18n" "$data_dir/applications"
 ln -sfnT "$version" "$app_dir/current"
 install -m 644 "$source_dir/dock.js" "$source_dir/render-dock-theme.py" "$source_dir/hyprland.lua" \
     "$source_dir/resize-dock.c" "$source_dir/LICENSE-MIT" "$app_dir/"

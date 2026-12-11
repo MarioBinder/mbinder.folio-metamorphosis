@@ -1,6 +1,7 @@
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <webkit2/webkit2.h>
@@ -10,6 +11,9 @@ struct scheme_handler {
     gpointer data;
     GDestroyNotify destroy;
 };
+
+static const char dock_title[] = "Metamorphosis dock";
+static const char expanded_title[] = "Metamorphosis dock expanded";
 
 static int is_metamorphosis(void) {
     return strcmp(program_invocation_short_name, "metamorphosis") == 0;
@@ -29,6 +33,39 @@ static void restore_preload_for_child_processes(void) {
     unsetenv("MORPH_PREVIOUS_LD_PRELOAD");
 }
 
+static gboolean is_dock_title(const gchar *title) {
+    return title != NULL && (strcmp(title, dock_title) == 0 || strcmp(title, expanded_title) == 0);
+}
+
+static gint saved_dock_size(void) {
+    const gint default_size = 600;
+    const char *state_home = getenv("XDG_STATE_HOME");
+    const gboolean use_xdg = state_home != NULL && *state_home != '\0';
+    const char *base = use_xdg ? state_home : getenv("HOME");
+    const char *suffix = use_xdg ? "" : "/.local/state";
+    char *path = NULL;
+    if (base == NULL || asprintf(&path, "%s%s/morph/omarchy-dock-size", base, suffix) < 0) {
+        return default_size;
+    }
+
+    FILE *file = fopen(path, "r");
+    free(path);
+    if (file == NULL) return default_size;
+
+    char line[32];
+    const gboolean read = fgets(line, sizeof(line), file) != NULL && (strchr(line, '\n') != NULL || feof(file));
+    fclose(file);
+    if (!read || line[0] < '0' || line[0] > '9') return default_size;
+
+    char *end;
+    errno = 0;
+    const long size = strtol(line, &end, 10);
+    if (errno != 0 || size < 320 || size > 32768 || (*end != '\0' && strcmp(end, "\n") != 0)) {
+        return default_size;
+    }
+    return (gint)size;
+}
+
 void gtk_window_set_resizable(GtkWindow *window, gboolean resizable) {
     __typeof__(gtk_window_set_resizable) *set_resizable = dlsym(RTLD_NEXT, "gtk_window_set_resizable");
     if (set_resizable == NULL) {
@@ -36,10 +73,30 @@ void gtk_window_set_resizable(GtkWindow *window, gboolean resizable) {
     }
     if (!resizable && is_metamorphosis()) {
         __typeof__(gtk_window_get_title) *get_title = dlsym(RTLD_NEXT, "gtk_window_get_title");
-        const char *title = get_title != NULL ? get_title(window) : NULL;
-        resizable = title != NULL && strcmp(title, "Metamorphosis dock") == 0;
+        resizable = get_title != NULL && is_dock_title(get_title(window));
     }
     set_resizable(window, resizable);
+}
+
+void gtk_window_resize(GtkWindow *window, gint width, gint height) {
+    __typeof__(gtk_window_resize) *resize = dlsym(RTLD_NEXT, "gtk_window_resize");
+    if (resize == NULL) return;
+
+    /* Metamorphosis 1.3.0 requests 96 when idle and 560 for its picker. Tell
+     * Hyprland which is active so that a picker resize cannot become the preference. */
+    if (width == height && (width == 96 || width == 560) && is_metamorphosis()) {
+        __typeof__(gtk_window_get_title) *get_title = dlsym(RTLD_NEXT, "gtk_window_get_title");
+        __typeof__(gtk_window_set_title) *set_title = dlsym(RTLD_NEXT, "gtk_window_set_title");
+        if (get_title != NULL && set_title != NULL && is_dock_title(get_title(window))) {
+            if (width == 96) {
+                width = height = saved_dock_size();
+                set_title(window, dock_title);
+            } else {
+                set_title(window, expanded_title);
+            }
+        }
+    }
+    resize(window, width, height);
 }
 
 /* Serve only the pinned local dock script and its stylesheet. The application still handles its HTML,
