@@ -32,8 +32,9 @@ Run `hyprctl reload` and open Folio. [Hyprland window rules](https://wiki.hypr.l
 
 - In Folio, press `F5` to refresh the context menu, then select one or more files. Right-click and choose **Convert with Metamorphosis**. Pick an output format. Converted files appear beside the originals.
 - Opening a Folio window shows the dock at its saved position on the same workspace. By default it sits 16 logical pixels to the right, centered vertically. The dock follows as you drag Folio by the title bar or with **Super + left mouse button**. At the screen edge it stays within the usable screen area. If you close the Folio window beside the dock, the dock moves to another open Folio window. Closing the last Folio window hides the dock.
-- Open **Metamorphosis** from the app launcher, or choose **Drop dock** in its tray menu. Drag a file from Folio onto the dock. On the tested Omarchy configuration, you can hold **Shift + Super + left mouse button** while dragging. The ring opens as you drag over it. Hover over **Convert**, **Tools** or **Actions** to switch rings, then release on the operation you want.
+- Open **Metamorphosis** from the app launcher, or choose **Drop dock** in its tray menu. Drag a file from Folio onto the dock with the left mouse button. The ring opens as you drag over it. Hover over **Convert**, **Tools** or **Actions** to switch rings, then release on the operation you want.
 - Hover over **More** to turn the page while dragging. You can also drop on **More** and then click an operation. **Terminal** opens Omarchy's default terminal in the file's folder.
+- **Share** uses the first reachable paired KDE Connect device, or opens LocalSend with the selected files when LocalSend is installed. Choose a device in LocalSend to send the files. [Metamorphosis sharing code](https://github.com/medbm5/morph/blob/v1.3.0/crates/morph-platform/src/actions.rs#L225-L255)
 
 ![Metamorphosis Convert ring in the Matrix theme](docs/images/matrix-convert.png)
 
@@ -58,6 +59,8 @@ The dock saves the new size or position as soon as you finish dragging and resto
 To reset either setting, close Folio and the dock, then remove the corresponding file. Run `hyprctl reload` and reopen Folio.
 
 ## Dock appearance
+
+With Omarchy's Papercraft icon set, the Metamorphosis launcher icon follows the theme as it changes. Icon sets without the template use the original Metamorphosis icon. [Omarchy icon renderer](https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-theme-set-icons)
 
 Use the **Opacity** slider below **Drop Files Here** to adjust the fill live. You can also focus the slider and use the arrow keys. The new value is saved for the next launch. Text and outlines keep their full opacity. The slider label follows the Omarchy language at startup and is available in English, German and French. Other languages fall back to English.
 
@@ -91,8 +94,10 @@ Quit Metamorphosis. If you added the `dofile` line to Hyprland, remove it and ru
 
 - `${XDG_DATA_HOME:-$HOME/.local/share}/folio/plugins/metamorphosis/` (plugin manifest and translations)
 - `${XDG_DATA_HOME:-$HOME/.local/share}/applications/metamorphosis.desktop`
+- `${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/128x128/apps/metamorphosis-omarchy.png`
+- `~/.config/omarchy/icons/papercraft/metamorphosis-omarchy.svg.tpl`
 - `~/.local/opt/metamorphosis`, which holds the app and launcher
 
-Press `F5` in Folio to refresh the context menu. Metamorphosis keeps its preferences under `${XDG_CONFIG_HOME:-$HOME/.config}/morph`.
+Run `omarchy theme set icons` to refresh the app icons. Press `F5` in Folio to refresh the context menu. Metamorphosis keeps its preferences under `${XDG_CONFIG_HOME:-$HOME/.config}/morph`.
 
 The modified Dock script comes from Metamorphosis 1.3.0 and is distributed under its [MIT license](dock/LICENSE-MIT).

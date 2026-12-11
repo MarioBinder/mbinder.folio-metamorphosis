@@ -34,6 +34,12 @@ if [ "${1:-}" = --drop-dock ]; then
 fi
 
 if [ "$(readlink -- "$app_dir/current")" = 1.3.0 ]; then
+    if [ -x "$app_dir/share-bin/localsend" ] &&
+        localsend_command=$(command -v localsend || command -v localsend_app); then
+        export MORPH_LOCALSEND_EXEC="$localsend_command"
+        export MORPH_LOCALSEND_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+        export PATH="$app_dir/share-bin${PATH:+:$PATH}"
+    fi
     export PATH="$app_dir/bin${PATH:+:$PATH}"
     export MORPH_DOCK_SCRIPT="$app_dir/dock.js"
     if python "$app_dir/render-dock-theme.py" "$app_dir/omarchy-dock.css"; then

@@ -32,8 +32,9 @@ Lade die Konfiguration mit `hyprctl reload` neu und öffne Folio. [Hyprland-Fens
 
 - Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Markiere eine oder mehrere Dateien und wähle im Rechtsklickmenü **Mit Metamorphosis konvertieren**. Auf Englisch heißt der Eintrag **Convert with Metamorphosis**. Die konvertierten Dateien landen neben den Originalen.
 - Beim Öffnen eines Folio-Fensters erscheint der Orb auf derselben Arbeitsfläche an seiner gespeicherten Position. Standardmäßig sitzt er mit 16 logischen Pixeln Abstand rechts und vertikal mittig. Er zieht direkt mit, wenn du Folio an der Titelleiste oder mit **Super + linker Maustaste** verschiebst. Am Bildschirmrand bleibt der Orb im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
-- Öffne **Metamorphosis** im App-Launcher oder wähle im Tray-Menü **Drop dock**. Ziehe eine Datei aus Folio auf das Dock. In der geprüften Omarchy-Konfiguration kannst du dabei **Shift + Super + die linke Maustaste** halten. Der Ring öffnet sich beim Darüberziehen. Halte den Zeiger über **Convert**, **Tools** oder **Actions**, um den Ring zu wechseln. Lass über der gewünschten Aktion los.
+- Öffne **Metamorphosis** im App-Launcher oder wähle im Tray-Menü **Drop dock**. Ziehe eine Datei mit der linken Maustaste aus Folio auf das Dock. Der Ring öffnet sich beim Darüberziehen. Halte den Zeiger über **Convert**, **Tools** oder **Actions**, um den Ring zu wechseln. Lass über der gewünschten Aktion los.
 - Halte den Zeiger über **More**, um beim Ziehen weiterzublättern. Du kannst die Datei auch auf **More** ablegen und anschließend eine Aktion anklicken. **Terminal** öffnet Omarchys Standardterminal im Ordner der Datei.
+- **Share** nutzt das erste erreichbare gekoppelte KDE-Connect-Gerät oder öffnet LocalSend mit der Dateiauswahl, sofern LocalSend installiert ist. Wähle in LocalSend ein Gerät zum Senden aus. [Metamorphosis-Quellcode zu Share](https://github.com/medbm5/morph/blob/v1.3.0/crates/morph-platform/src/actions.rs#L225-L255)
 
 ![Convert-Ring von Metamorphosis im Matrix-Theme](docs/images/matrix-convert.png)
 
@@ -58,6 +59,8 @@ Sobald du loslässt, speichert der Orb seine neue Größe oder Position. Beim n�
 Zum Zurücksetzen schließe Folio und den Orb und lösche die Datei der jeweiligen Einstellung. Lade Hyprland mit `hyprctl reload` neu und öffne Folio wieder.
 
 ## Aussehen des Docks
+
+Im Papercraft-Iconset übernimmt das Metamorphosis-Symbol beim Themewechsel automatisch die neuen Farben. Iconsets ohne Vorlage verwenden das Originalsymbol. [Omarchy-Icon-Renderer](https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-theme-set-icons)
 
 Der Regler **Deckkraft** unter **Drop Files Here** ändert die Fläche sofort. Du kannst den Regler auch mit den Pfeiltasten bedienen. Der Wert bleibt beim nächsten Start erhalten. Schrift und Konturen behalten ihre Deckkraft. Beim Start übernimmt der Regler die Omarchy-Sprache. Englisch zeigt **Opacity**, Deutsch **Deckkraft** und Französisch **Opacité**. Für weitere Sprachen erscheint der englische Text.
 
@@ -91,8 +94,10 @@ Beende Metamorphosis. Falls du die `dofile`-Zeile in Hyprland ergänzt hast, ent
 
 - `${XDG_DATA_HOME:-$HOME/.local/share}/folio/plugins/metamorphosis/` mit Manifest und Übersetzungen
 - `${XDG_DATA_HOME:-$HOME/.local/share}/applications/metamorphosis.desktop`
+- `${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/128x128/apps/metamorphosis-omarchy.png`
+- `~/.config/omarchy/icons/papercraft/metamorphosis-omarchy.svg.tpl`
 - `~/.local/opt/metamorphosis` mit der Anwendung und dem Starter
 
-Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Die persönlichen Einstellungen von Metamorphosis liegen weiter unter `${XDG_CONFIG_HOME:-$HOME/.config}/morph`.
+Aktualisiere die App-Symbole mit `omarchy theme set icons`. Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Die persönlichen Einstellungen von Metamorphosis liegen weiter unter `${XDG_CONFIG_HOME:-$HOME/.config}/morph`.
 
 Das angepasste Dock-Skript stammt aus Metamorphosis 1.3.0 und steht unter dessen [MIT-Lizenz](dock/LICENSE-MIT).

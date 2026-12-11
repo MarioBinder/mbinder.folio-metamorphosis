@@ -10,6 +10,9 @@ config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/morph"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/morph"
 data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 plugin_dir="$data_dir/folio/plugins/metamorphosis"
+icon_name=metamorphosis-omarchy
+icon_dir="$data_dir/icons/hicolor/128x128/apps"
+icon_template_dir="$HOME/.config/omarchy/icons/papercraft"
 
 if [[ $(uname -m) != x86_64 ]]; then
     printf '%s\n' 'This installer uses the x86-64 Metamorphosis AppImage.' >&2
@@ -28,7 +31,14 @@ read -r -a webkit_cflags <<< "$webkit_flags"
 
 mkdir -p "$app_dir"
 staging=$(mktemp -d "$app_dir/.install.XXXXXXXX")
-trap 'rm -r -- "$staging"' EXIT
+desktop_staging=
+cleanup() {
+    rm -r -- "$staging"
+    if [[ -f $desktop_staging ]]; then
+        rm -- "$desktop_staging"
+    fi
+}
+trap cleanup EXIT
 
 cc -std=gnu17 -Wall -Wextra -Werror -fPIC -shared "${webkit_cflags[@]}" \
     -o "$staging/resize-dock.so" "$source_dir/resize-dock.c" -ldl
@@ -41,12 +51,14 @@ if [[ ! -x "$app_dir/$version/AppRun" ]]; then
     mv -T -- "$staging/squashfs-root" "$app_dir/$version"
 fi
 
-mkdir -p "$app_dir/bin" "$config_dir" "$state_dir" "$plugin_dir/i18n" "$data_dir/applications"
+mkdir -p "$app_dir/bin" "$config_dir" "$state_dir" "$plugin_dir/i18n" "$data_dir/applications" \
+    "$icon_dir" "$icon_template_dir" "$app_dir/share-bin"
 ln -sfnT "$version" "$app_dir/current"
 install -m 644 "$source_dir/dock.js" "$source_dir/render-dock-theme.py" "$source_dir/hyprland.lua" \
     "$source_dir/resize-dock.c" "$source_dir/LICENSE-MIT" "$app_dir/"
 install -m 755 "$source_dir/metamorphosis" "$staging/launcher"
 install -m 755 "$source_dir/bin/x-terminal-emulator" "$app_dir/bin/x-terminal-emulator"
+install -m 755 "$source_dir/bin/localsend" "$app_dir/share-bin/localsend"
 mv -T -- "$staging/resize-dock.so" "$app_dir/resize-dock.so"
 mv -T -- "$staging/launcher" "$app_dir/metamorphosis"
 
@@ -71,14 +83,19 @@ jq -n --arg app "$app_dir/metamorphosis" '{
 }' > "$plugin_dir/manifest.json"
 install -m 644 "$source_dir/folio-i18n/de.json" "$source_dir/folio-i18n/fr.json" "$plugin_dir/i18n/"
 
-cat > "$data_dir/applications/metamorphosis.desktop" <<DESKTOP
+install -m 644 "$source_dir/$icon_name.svg.tpl" "$icon_template_dir/"
+ln -sfnT "$app_dir/current/usr/share/icons/hicolor/128x128/apps/metamorphosis.png" "$icon_dir/$icon_name.png"
+
+# Quickshell notices changes to the launcher directory when the entry is replaced.
+desktop_staging=$(mktemp "$data_dir/applications/.metamorphosis.XXXXXXXX")
+cat > "$desktop_staging" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Metamorphosis
 GenericName=File converter
 GenericName[de]=Dateikonverter
 Exec="$app_dir/metamorphosis" --drop-dock
-Icon=$app_dir/current/usr/share/icons/hicolor/128x128/apps/metamorphosis.png
+Icon=$icon_name
 Terminal=false
 Categories=Utility;
 Actions=Settings;
@@ -88,5 +105,11 @@ Name=Settings
 Name[de]=Einstellungen
 Exec="$app_dir/metamorphosis"
 DESKTOP
+chmod 644 "$desktop_staging"
+mv -T -- "$desktop_staging" "$data_dir/applications/metamorphosis.desktop"
+
+if command -v omarchy >/dev/null && ! omarchy theme set icons; then
+    printf 'Could not refresh the Papercraft icon. Metamorphosis can use the original icon until the next theme switch.\n' >&2
+fi
 
 printf 'Installed Metamorphosis and the Folio action in %s\n' "$app_dir"
