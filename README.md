@@ -18,17 +18,18 @@ The installer downloads the official AppImage, checks its pinned SHA-256 checksu
 
 The installer creates `integration.version` and `omarchy-dock.toml` in the Metamorphosis configuration directory if the files are missing. The version marker skips the upstream setup for other file managers.
 
-For the floating, borderless Drop Dock on Hyprland 0.57, add this line to `~/.config/hypr/hyprland.lua` after the Omarchy defaults are loaded. If you already added the older fixed-size rule for the Drop Dock, replace that rule with this line.
+For the borderless Drop Dock and automatic placement next to Folio on Hyprland 0.57, add this line to `~/.config/hypr/hyprland.lua` after the Omarchy defaults are loaded. If you already added a Drop Dock rule inline, replace that rule with this line.
 
 ```lua
 dofile(os.getenv("HOME") .. "/.local/opt/metamorphosis/hyprland.lua")
 ```
 
-Run `hyprctl reload` and reopen the Drop Dock. [Hyprland window rules](https://wiki.hypr.land/0.57.0/configuring/core/rules/window-rules/)
+Run `hyprctl reload` and open Folio. [Hyprland window rules](https://wiki.hypr.land/0.57.0/configuring/core/rules/window-rules/)
 
 ## Use
 
 - In Folio, press `F5` to refresh the context menu, then select one or more files. Right-click and choose **Mit Metamorphosis konvertieren**. Pick an output format. Converted files appear beside the originals.
+- Opening a Folio window shows the dock 16 logical pixels to its right, centered vertically on the same workspace. On narrow screens the dock stays inside the usable screen area. If you close the Folio window beside the dock, the dock moves to another open Folio window. Closing the last Folio window hides the dock.
 - Open **Metamorphosis** from the app launcher, or choose **Drop dock** in its tray menu. Drag a file from Folio onto the dock. On the tested Omarchy configuration, you can hold **Shift + Super + left mouse button** while dragging. The ring opens as you drag over it. Hover over **Convert**, **Tools** or **Actions** to switch rings, then release on the operation you want.
 - Hover over **More** to turn the page while dragging. You can also drop on **More** and then click an operation. **Terminal** opens Omarchy's default terminal in the file's folder.
 
@@ -36,9 +37,11 @@ If the ring stops responding, choose **Quit** in the tray menu and reopen Metamo
 
 ## Dock appearance
 
-The dock reads the current Omarchy palette when Metamorphosis starts. Quit from the tray and start it again to apply a new theme or a change to the opacity settings.
+Use the opacity slider below **Drop Files Here** to adjust the fill live. You can also focus the slider and use the arrow keys. The new value is saved for the next launch. Text and outlines keep their full opacity.
 
-Set both values in `~/.config/morph/omarchy-dock.toml`, or in the corresponding path under `$XDG_CONFIG_HOME` if you use it. These are the defaults. Both values are whole percentages from 0 to 100.
+The dock reads the current Omarchy palette when Metamorphosis starts. Quit from the tray and start it again to apply a new theme.
+
+The starting values come from `~/.config/morph/omarchy-dock.toml`, or the corresponding path under `$XDG_CONFIG_HOME`. The slider takes precedence after you use it. Both settings are whole percentages from 0 to 100.
 
 ```toml
 [opacity]

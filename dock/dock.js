@@ -1,12 +1,12 @@
-/* Load the local theme using the dock document's existing same-origin policy. */
-{
+/* Metamorphosis v1.3.0 — Wayland drop dock. */
+(() => {
+  // Load the theme using the dock document's existing same-origin policy.
   const theme = document.createElement('link');
   theme.rel = 'stylesheet';
   theme.href = 'omarchy-dock.css';
+  installOpacityControl(theme);
   document.head.append(theme);
-}
-/* Metamorphosis v1.3.0 — Wayland drop dock. */
-(() => {
+
   const T = window.__TAURI__, invoke = T.core.invoke;
   const L = window.MorphLook;
   const NAMES = ['convert', 'tools', 'actions'];
@@ -32,6 +32,62 @@
   const base = (p) => String(p).split(/[\\/]/).pop();
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const toClient = (p) => ({ x: p.x / devicePixelRatio, y: p.y / devicePixelRatio });
+
+  function installOpacityControl(stylesheet) {
+    const root = document.documentElement;
+    const preference = 'omarchy-dock-opacity';
+    const controls = document.createElement('div');
+    controls.className = 'dock-opacity';
+    const label = document.createElement('label');
+    label.htmlFor = 'dock-opacity';
+    label.textContent = 'Deckkraft';
+    const percentage = document.createElement('span');
+    percentage.setAttribute('aria-hidden', 'true');
+    const range = document.createElement('input');
+    range.type = 'range';
+    range.id = label.htmlFor;
+    range.min = '0';
+    range.max = '100';
+    range.step = '1';
+    controls.append(label, percentage, range);
+    document.getElementById('idle').append(controls);
+
+    let selected;
+    try {
+      const saved = window.localStorage.getItem(preference);
+      if (saved !== null && /^(?:100|[1-9]?\d)$/.test(saved)) selected = Number(saved);
+    } catch { /* The slider also works without persistent storage. */ }
+
+    let baseCore = 78, baseBackdrop = 74;
+    function update() {
+      const core = selected ?? baseCore;
+      const displayed = `${core} %`;
+      range.value = String(core);
+      range.setAttribute('aria-valuetext', displayed);
+      percentage.textContent = displayed;
+      if (selected === undefined) return;
+      const backdrop = Math.min(100, Math.max(0, core + baseBackdrop - baseCore));
+      root.style.setProperty('--dock-core-opacity', `${core}%`);
+      root.style.setProperty('--dock-backdrop-opacity', `${backdrop}%`);
+    }
+
+    stylesheet.addEventListener('load', () => {
+      const style = getComputedStyle(root);
+      const core = Number.parseFloat(style.getPropertyValue('--dock-base-core-opacity'));
+      const backdrop = Number.parseFloat(style.getPropertyValue('--dock-base-backdrop-opacity'));
+      if (Number.isFinite(core)) baseCore = core;
+      if (Number.isFinite(backdrop)) baseBackdrop = backdrop;
+      update();
+    });
+    range.addEventListener('input', () => {
+      selected = range.valueAsNumber;
+      update();
+      try {
+        window.localStorage.setItem(preference, String(selected));
+      } catch { /* Keep the current opacity for this session. */ }
+    });
+    update();
+  }
 
   async function load() {
     const request = ++loadRequest;

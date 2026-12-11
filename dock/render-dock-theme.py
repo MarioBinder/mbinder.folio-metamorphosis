@@ -43,8 +43,10 @@ css = f"""
   --hud-accent: {color("accent")} !important;
   --hud-text: {color("foreground")};
   --hud-muted: {color("light_foreground")};
-  --hud-core: color-mix(in srgb, {color("lighter_background")} {opacity_percent("core", 78)}%, transparent);
-  --hud-backdrop: color-mix(in srgb, {color("background")} {opacity_percent("backdrop", 74)}%, transparent);
+  --dock-base-core-opacity: {opacity_percent("core", 78)}%;
+  --dock-base-backdrop-opacity: {opacity_percent("backdrop", 74)}%;
+  --hud-core: color-mix(in srgb, {color("lighter_background")} var(--dock-core-opacity, var(--dock-base-core-opacity)), transparent);
+  --hud-backdrop: color-mix(in srgb, {color("background")} var(--dock-backdrop-opacity, var(--dock-base-backdrop-opacity)), transparent);
   --hud-grid-bg: {color("background")};
   --hud-grid-line: color-mix(in srgb, var(--hud-line) 6%, transparent);
   --hud-danger: {color("red")};
@@ -64,6 +66,36 @@ css = f"""
 }}
 #idle::after {{
   border-color: var(--hud-line-45);
+  pointer-events: none;
+}}
+#idle .dock-opacity {{
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + clamp(24px, 8vh, 58px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(126px, 72%);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1px 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hud-line-35);
+  color: {color("bright_foreground")};
+  font: 500 11px var(--font-readout);
+  letter-spacing: 0;
+  text-align: left;
+}}
+#idle .dock-opacity input {{
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--hud-line);
+}}
+#idle .dock-opacity input:focus-visible {{
+  outline: 1px solid var(--hud-line);
+  outline-offset: 2px;
 }}
 #host linearGradient[id^="hud-scan-"] stop {{
   stop-color: var(--hud-line);

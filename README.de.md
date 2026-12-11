@@ -18,17 +18,18 @@ Der Installer lädt das offizielle AppImage, prüft dessen fest hinterlegte SHA-
 
 Der Installer legt `integration.version` und `omarchy-dock.toml` im Konfigurationsordner von Metamorphosis an, falls die Dateien fehlen. Durch den Versionsmarker überspringt Metamorphosis die Einrichtung für andere Dateimanager.
 
-Damit das Drop Dock unter Hyprland 0.57 als schwebendes Fenster ohne Rahmen erscheint, füge die folgende Zeile nach den Omarchy-Vorgaben in `~/.config/hypr/hyprland.lua` ein. Wenn du bereits die ältere Regel mit fester Größe fürs Drop Dock eingetragen hast, ersetze sie durch diese Zeile.
+Damit das rahmenlose Drop Dock unter Hyprland 0.57 automatisch neben Folio erscheint, füge die folgende Zeile nach den Omarchy-Vorgaben in `~/.config/hypr/hyprland.lua` ein. Wenn die alte Regel fürs Drop Dock direkt in der Datei steht, ersetze sie durch diese Zeile.
 
 ```lua
 dofile(os.getenv("HOME") .. "/.local/opt/metamorphosis/hyprland.lua")
 ```
 
-Lade die Konfiguration mit `hyprctl reload` neu und öffne das Drop Dock erneut. [Hyprland-Fensterregeln](https://wiki.hypr.land/0.57.0/configuring/core/rules/window-rules/)
+Lade die Konfiguration mit `hyprctl reload` neu und öffne Folio. [Hyprland-Fensterregeln](https://wiki.hypr.land/0.57.0/configuring/core/rules/window-rules/)
 
 ## Bedienung
 
 - Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Markiere eine oder mehrere Dateien und wähle im Rechtsklickmenü **Mit Metamorphosis konvertieren**. Die konvertierten Dateien landen neben den Originalen.
+- Beim Öffnen eines Folio-Fensters erscheint der Orb mit 16 logischen Pixeln Abstand rechts und vertikal mittig auf derselben Arbeitsfläche. Auf kleinen Bildschirmen bleibt er im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
 - Öffne **Metamorphosis** im App-Launcher oder wähle im Tray-Menü **Drop dock**. Ziehe eine Datei aus Folio auf das Dock. In der geprüften Omarchy-Konfiguration kannst du dabei **Shift + Super + die linke Maustaste** halten. Der Ring öffnet sich beim Darüberziehen. Halte den Zeiger über **Convert**, **Tools** oder **Actions**, um den Ring zu wechseln. Lass über der gewünschten Aktion los.
 - Halte den Zeiger über **More**, um beim Ziehen weiterzublättern. Du kannst die Datei auch auf **More** ablegen und anschließend eine Aktion anklicken. **Terminal** öffnet Omarchys Standardterminal im Ordner der Datei.
 
@@ -36,9 +37,11 @@ Reagiert der Ring nicht mehr, beende Metamorphosis im Tray-Menü über **Quit** 
 
 ## Aussehen des Docks
 
-Beim Start übernimmt das Dock die Farben des aktuellen Omarchy-Themes. Beende Metamorphosis über das Tray-Menü und starte es erneut, um ein anderes Theme oder geänderte Deckkraft zu übernehmen.
+Der Deckkraftregler unter **Drop Files Here** ändert die Fläche sofort. Du kannst den Regler auch mit den Pfeiltasten bedienen. Der Wert bleibt beim nächsten Start erhalten. Schrift und Konturen behalten ihre Deckkraft.
 
-Beide Werte stehen in `~/.config/morph/omarchy-dock.toml`. Falls du `$XDG_CONFIG_HOME` gesetzt hast, gilt der Pfad unter diesem Verzeichnis. Die folgende Einstellung zeigt die Standardwerte. Erlaubt sind ganze Prozentwerte von 0 bis 100.
+Beim Start übernimmt das Dock die Farben des aktuellen Omarchy-Themes. Beende Metamorphosis über das Tray-Menü und starte es erneut, um ein anderes Theme zu übernehmen.
+
+Die Startwerte stehen in `~/.config/morph/omarchy-dock.toml`. Falls du `$XDG_CONFIG_HOME` gesetzt hast, gilt der Pfad unter diesem Verzeichnis. Nach Benutzung des Reglers hat dessen Wert Vorrang. Erlaubt sind ganze Prozentwerte von 0 bis 100.
 
 ```toml
 [opacity]
