@@ -13,6 +13,7 @@ hl.window_rule({
   min_size = { min_dock_size, min_dock_size },
   no_max_size = true,
   no_initial_focus = true,
+  no_anim = true,
   ["hyprbars:no_bar"] = true,
   border_size = 0,
   no_shadow = true,
@@ -22,6 +23,8 @@ local target
 local launch_request
 local closing_dock
 local reconcile_queued = false
+local followed_dock
+local previous_geometry
 
 local function is_dock(window)
   return window.class == dock_class and window.initial_title == dock_title
@@ -67,18 +70,20 @@ local function place_dock(dock, folio)
     width, height = height, width
   end
   local reserved = monitor.reserved
-  local left = monitor.x + reserved.left
-  local top = monitor.y + reserved.top
-  local right = monitor.x + width - reserved.right
-  local bottom = monitor.y + height - reserved.bottom
+  local left = math.ceil(monitor.x + reserved.left)
+  local top = math.ceil(monitor.y + reserved.top)
+  local right = math.floor(monitor.x + width - reserved.right)
+  local bottom = math.floor(monitor.y + height - reserved.bottom)
 
   local dock_size = dock.size
   if dock_size.x > right - left or dock_size.y > bottom - top then
     local limit = math.max(min_dock_size, math.min(right - left, bottom - top))
     local dock_width = math.min(dock_size.x, limit)
     local dock_height = math.min(dock_size.y, limit)
-    hl.dispatch(hl.dsp.window.resize({ window = dock, x = dock_width, y = dock_height, relative = false }))
-    dock_size = dock.size
+    if dock_width < dock_size.x or dock_height < dock_size.y then
+      hl.dispatch(hl.dsp.window.resize({ window = dock, x = dock_width, y = dock_height, relative = false }))
+      dock_size = dock.size
+    end
   end
 
   local folio_at, folio_size = folio.at, folio.size
@@ -86,7 +91,47 @@ local function place_dock(dock, folio)
   local y = math.floor(folio_at.y + (folio_size.y - dock_size.y) / 2)
   x = math.max(left, math.min(x, right - dock_size.x))
   y = math.max(top, math.min(y, bottom - dock_size.y))
-  hl.dispatch(hl.dsp.window.move({ window = dock, x = x, y = y, relative = false }))
+  local dock_at = dock.at
+  if dock_at.x ~= x or dock_at.y ~= y then
+    hl.dispatch(hl.dsp.window.move({ window = dock, x = x, y = y, relative = false }))
+  end
+end
+
+local function folio_geometry()
+  local at, size, monitor = target.at, target.size, target.monitor
+  return { x = at.x, y = at.y, width = size.x, height = size.y, monitor = monitor and monitor.id }
+end
+
+local function can_follow()
+  if not target or not target.mapped or target.hidden
+    or not followed_dock or not followed_dock.mapped or followed_dock.hidden then
+    return false
+  end
+  local workspace = target.workspace
+  return workspace ~= nil and workspace.visible == true and followed_dock.workspace == workspace
+end
+
+local follow_timer
+follow_timer = hl.timer(function()
+  if not can_follow() then
+    follow_timer:set_enabled(false)
+    return
+  end
+  local geometry = folio_geometry()
+  local old = previous_geometry
+  if not old or old.x ~= geometry.x or old.y ~= geometry.y or old.width ~= geometry.width
+    or old.height ~= geometry.height or old.monitor ~= geometry.monitor then
+    previous_geometry = geometry
+    place_dock(followed_dock, target)
+  end
+end, { type = "repeat", timeout = 32 })
+follow_timer:set_enabled(false)
+
+local function refresh_follow_timer()
+  local enabled = can_follow()
+  if follow_timer:is_enabled() ~= enabled then
+    follow_timer:set_enabled(enabled)
+  end
 end
 
 local function open_dock()
@@ -108,13 +153,16 @@ local function reconcile()
   end
 
   local dock = find_dock()
+  followed_dock = target and dock ~= closing_dock and dock or nil
+  if followed_dock then
+    place_dock(followed_dock, target)
+    previous_geometry = folio_geometry()
+  end
+  refresh_follow_timer()
+
   if dock and dock == closing_dock then return end
   if target then
-    if dock then
-      place_dock(dock, target)
-    else
-      open_dock()
-    end
+    if not dock then open_dock() end
   elseif dock then
     closing_dock = dock
     local close = hl.dispatch(hl.dsp.window.close({ window = dock }))
@@ -144,8 +192,13 @@ hl.on("window.open", function(window)
 end)
 
 hl.on("window.close", function(window)
+  if window == followed_dock then
+    followed_dock = nil
+    refresh_follow_timer()
+  end
   if window == target then
     target = recent_folio(window)
+    refresh_follow_timer()
     queue_reconcile()
   elseif window == closing_dock then
     closing_dock = nil
@@ -155,6 +208,19 @@ end)
 
 hl.on("window.move_to_workspace", function(window)
   if window == target then queue_reconcile() end
+end)
+
+hl.on("window.minimize", function(window)
+  if window == target or window == followed_dock then
+    hl.timer(refresh_follow_timer, { type = "oneshot", timeout = 1 })
+  end
+end)
+
+hl.on("workspace.active", refresh_follow_timer)
+hl.on("workspace.special_active", refresh_follow_timer)
+hl.on("monitor.layout_changed", function()
+  previous_geometry = nil
+  refresh_follow_timer()
 end)
 
 local function attach_existing()

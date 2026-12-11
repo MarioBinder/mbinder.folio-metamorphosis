@@ -12,6 +12,15 @@ with theme_file.open("rb") as theme:
 
 
 config_root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+language_file = Path(os.environ.get("OMARCHY_LANGUAGE_FILE") or config_root / "omarchy/language")
+try:
+    with language_file.open(encoding="utf-8") as settings:
+        language = settings.readline().strip().split("-", 1)[0].lower()
+except (OSError, ValueError):
+    language = "en"
+if language not in {"en", "de", "fr"}:
+    language = "en"
+
 settings_file = config_root / "morph/omarchy-dock.toml"
 try:
     with settings_file.open("rb") as settings:
@@ -39,6 +48,7 @@ def color(name):
 
 css = f"""
 :root {{
+  --dock-ui-language: {language};
   --hud-line: {color("accent")};
   --hud-accent: {color("accent")} !important;
   --hud-text: {color("foreground")};

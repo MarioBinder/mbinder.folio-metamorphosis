@@ -28,8 +28,8 @@ Lade die Konfiguration mit `hyprctl reload` neu und öffne Folio. [Hyprland-Fens
 
 ## Bedienung
 
-- Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Markiere eine oder mehrere Dateien und wähle im Rechtsklickmenü **Mit Metamorphosis konvertieren**. Die konvertierten Dateien landen neben den Originalen.
-- Beim Öffnen eines Folio-Fensters erscheint der Orb mit 16 logischen Pixeln Abstand rechts und vertikal mittig auf derselben Arbeitsfläche. Auf kleinen Bildschirmen bleibt er im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
+- Drücke in Folio `F5`, um das Kontextmenü zu aktualisieren. Markiere eine oder mehrere Dateien und wähle im Rechtsklickmenü **Mit Metamorphosis konvertieren**. Auf Englisch heißt der Eintrag **Convert with Metamorphosis**. Die konvertierten Dateien landen neben den Originalen.
+- Beim Öffnen eines Folio-Fensters erscheint der Orb mit 16 logischen Pixeln Abstand rechts und vertikal mittig auf derselben Arbeitsfläche. Er zieht direkt mit, wenn du Folio an der Titelleiste oder mit **Super + linker Maustaste** verschiebst. Am Bildschirmrand bleibt der Orb im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
 - Öffne **Metamorphosis** im App-Launcher oder wähle im Tray-Menü **Drop dock**. Ziehe eine Datei aus Folio auf das Dock. In der geprüften Omarchy-Konfiguration kannst du dabei **Shift + Super + die linke Maustaste** halten. Der Ring öffnet sich beim Darüberziehen. Halte den Zeiger über **Convert**, **Tools** oder **Actions**, um den Ring zu wechseln. Lass über der gewünschten Aktion los.
 - Halte den Zeiger über **More**, um beim Ziehen weiterzublättern. Du kannst die Datei auch auf **More** ablegen und anschließend eine Aktion anklicken. **Terminal** öffnet Omarchys Standardterminal im Ordner der Datei.
 
@@ -37,7 +37,7 @@ Reagiert der Ring nicht mehr, beende Metamorphosis im Tray-Menü über **Quit** 
 
 ## Aussehen des Docks
 
-Der Deckkraftregler unter **Drop Files Here** ändert die Fläche sofort. Du kannst den Regler auch mit den Pfeiltasten bedienen. Der Wert bleibt beim nächsten Start erhalten. Schrift und Konturen behalten ihre Deckkraft.
+Der Regler **Deckkraft** unter **Drop Files Here** ändert die Fläche sofort. Du kannst den Regler auch mit den Pfeiltasten bedienen. Der Wert bleibt beim nächsten Start erhalten. Schrift und Konturen behalten ihre Deckkraft. Beim Start übernimmt der Regler die Omarchy-Sprache. Englisch zeigt **Opacity**, Deutsch **Deckkraft** und Französisch **Opacité**. Für weitere Sprachen erscheint der englische Text.
 
 Beim Start übernimmt das Dock die Farben des aktuellen Omarchy-Themes. Beende Metamorphosis über das Tray-Menü und starte es erneut, um ein anderes Theme zu übernehmen.
 
@@ -66,7 +66,7 @@ Launcher und Folio-Integration behalten ihre Pfade. Der Installer verwendet die 
 
 Beende Metamorphosis. Falls du die `dofile`-Zeile in Hyprland ergänzt hast, entferne sie und lade die Konfiguration mit `hyprctl reload` neu. Entferne anschließend die Dateien der Standardinstallation.
 
-- `${XDG_DATA_HOME:-$HOME/.local/share}/folio/plugins/metamorphosis/manifest.json`
+- `${XDG_DATA_HOME:-$HOME/.local/share}/folio/plugins/metamorphosis/` mit Manifest und Übersetzungen
 - `${XDG_DATA_HOME:-$HOME/.local/share}/applications/metamorphosis.desktop`
 - `~/.local/opt/metamorphosis` mit der Anwendung und dem Starter
 

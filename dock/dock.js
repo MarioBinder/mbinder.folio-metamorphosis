@@ -40,7 +40,7 @@
     controls.className = 'dock-opacity';
     const label = document.createElement('label');
     label.htmlFor = 'dock-opacity';
-    label.textContent = 'Deckkraft';
+    label.textContent = 'Opacity';
     const percentage = document.createElement('span');
     percentage.setAttribute('aria-hidden', 'true');
     const range = document.createElement('input');
@@ -73,6 +73,9 @@
 
     stylesheet.addEventListener('load', () => {
       const style = getComputedStyle(root);
+      const language = style.getPropertyValue('--dock-ui-language').trim();
+      const labels = { en: 'Opacity', de: 'Deckkraft', fr: 'Opacité' };
+      label.textContent = labels[language] ?? labels.en;
       const core = Number.parseFloat(style.getPropertyValue('--dock-base-core-opacity'));
       const backdrop = Number.parseFloat(style.getPropertyValue('--dock-base-backdrop-opacity'));
       if (Number.isFinite(core)) baseCore = core;

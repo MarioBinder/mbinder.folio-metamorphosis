@@ -40,7 +40,7 @@ if [[ ! -x "$app_dir/$version/AppRun" ]]; then
     mv -T -- "$staging/squashfs-root" "$app_dir/$version"
 fi
 
-mkdir -p "$app_dir/bin" "$config_dir" "$plugin_dir" "$data_dir/applications"
+mkdir -p "$app_dir/bin" "$config_dir" "$plugin_dir/i18n" "$data_dir/applications"
 ln -sfnT "$version" "$app_dir/current"
 install -m 644 "$source_dir/dock.js" "$source_dir/render-dock-theme.py" "$source_dir/hyprland.lua" \
     "$source_dir/resize-dock.c" "$source_dir/LICENSE-MIT" "$app_dir/"
@@ -61,13 +61,14 @@ jq -n --arg app "$app_dir/metamorphosis" '{
   requires: [$app],
   actions: [{
     id: "convert",
-    label: "Mit Metamorphosis konvertieren",
+    label: "Convert with Metamorphosis",
     menu: "main",
     files: true,
     detach: true,
     command: [$app, "--ring", "convert"]
   }]
 }' > "$plugin_dir/manifest.json"
+install -m 644 "$source_dir/folio-i18n/de.json" "$source_dir/folio-i18n/fr.json" "$plugin_dir/i18n/"
 
 cat > "$data_dir/applications/metamorphosis.desktop" <<DESKTOP
 [Desktop Entry]
