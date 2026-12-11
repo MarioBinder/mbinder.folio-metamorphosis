@@ -2,7 +2,9 @@
 
 [Deutsch](README.de.md)
 
-Open the Metamorphosis conversion ring from Folio's right-click menu, or drag files onto its Drop Dock. This setup targets Omarchy on x86-64 with Folio 0.8.4, Hyprland 0.57 and Metamorphosis 1.3.0.
+OpenShelf on macOS inspired the search for a similar workflow on Linux. This project integrates Metamorphosis with Folio on Omarchy and Hyprland. Open the conversion ring from Folio's right-click menu or drag files onto the Drop Dock. [OpenShelf](https://github.com/Manan-Santoki/OpenShelf) · [Metamorphosis](https://github.com/medbm5/morph) · [Folio](https://github.com/omacom/folio) · [Omarchy](https://github.com/omacom/omarchy) · [Hyprland](https://github.com/hyprwm/Hyprland)
+
+This setup targets Omarchy on x86-64 with Folio 0.8.4, Hyprland 0.57 and Metamorphosis 1.3.0.
 
 ## Install
 
@@ -32,6 +34,14 @@ Run `hyprctl reload` and open Folio. [Hyprland window rules](https://wiki.hypr.l
 - Opening a Folio window shows the dock at its saved position on the same workspace. By default it sits 16 logical pixels to the right, centered vertically. The dock follows as you drag Folio by the title bar or with **Super + left mouse button**. At the screen edge it stays within the usable screen area. If you close the Folio window beside the dock, the dock moves to another open Folio window. Closing the last Folio window hides the dock.
 - Open **Metamorphosis** from the app launcher, or choose **Drop dock** in its tray menu. Drag a file from Folio onto the dock. On the tested Omarchy configuration, you can hold **Shift + Super + left mouse button** while dragging. The ring opens as you drag over it. Hover over **Convert**, **Tools** or **Actions** to switch rings, then release on the operation you want.
 - Hover over **More** to turn the page while dragging. You can also drop on **More** and then click an operation. **Terminal** opens Omarchy's default terminal in the file's folder.
+
+![Metamorphosis Convert ring in the Matrix theme](docs/images/matrix-convert.png)
+
+*The Convert ring shows the available output formats.*
+
+![Second page of the Metamorphosis Tools ring in the Matrix theme](docs/images/matrix-tools.png)
+
+*Hover over More to reach the next page of tools.*
 
 If the ring stops responding, choose **Quit** in the tray menu and reopen Metamorphosis from the launcher.
 

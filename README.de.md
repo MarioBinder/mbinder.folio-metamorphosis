@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-Öffne den Konvertierungsring von Metamorphosis über das Rechtsklickmenü in Folio oder ziehe Dateien aufs Drop Dock. Die Anleitung gilt für Omarchy auf x86-64 mit Folio 0.8.4, Hyprland 0.57 und Metamorphosis 1.3.0.
+OpenShelf für macOS war der Anstoß, nach einem ähnlichen Ablauf unter Linux zu suchen. Dieses Projekt bindet Metamorphosis in Folio unter Omarchy und Hyprland ein. Öffne den Konvertierungsring über das Rechtsklickmenü oder ziehe Dateien aufs Drop Dock. [OpenShelf](https://github.com/Manan-Santoki/OpenShelf) · [Metamorphosis](https://github.com/medbm5/morph) · [Folio](https://github.com/omacom/folio) · [Omarchy](https://github.com/omacom/omarchy) · [Hyprland](https://github.com/hyprwm/Hyprland)
+
+Die Anleitung gilt für Omarchy auf x86-64 mit Folio 0.8.4, Hyprland 0.57 und Metamorphosis 1.3.0.
 
 ## Installation
 
@@ -32,6 +34,14 @@ Lade die Konfiguration mit `hyprctl reload` neu und öffne Folio. [Hyprland-Fens
 - Beim Öffnen eines Folio-Fensters erscheint der Orb auf derselben Arbeitsfläche an seiner gespeicherten Position. Standardmäßig sitzt er mit 16 logischen Pixeln Abstand rechts und vertikal mittig. Er zieht direkt mit, wenn du Folio an der Titelleiste oder mit **Super + linker Maustaste** verschiebst. Am Bildschirmrand bleibt der Orb im sichtbaren Bereich. Schließt du das Folio-Fenster neben dem Orb, zieht er zu einem anderen offenen Folio-Fenster. Beim Schließen des letzten Folio-Fensters verschwindet er.
 - Öffne **Metamorphosis** im App-Launcher oder wähle im Tray-Menü **Drop dock**. Ziehe eine Datei aus Folio auf das Dock. In der geprüften Omarchy-Konfiguration kannst du dabei **Shift + Super + die linke Maustaste** halten. Der Ring öffnet sich beim Darüberziehen. Halte den Zeiger über **Convert**, **Tools** oder **Actions**, um den Ring zu wechseln. Lass über der gewünschten Aktion los.
 - Halte den Zeiger über **More**, um beim Ziehen weiterzublättern. Du kannst die Datei auch auf **More** ablegen und anschließend eine Aktion anklicken. **Terminal** öffnet Omarchys Standardterminal im Ordner der Datei.
+
+![Convert-Ring von Metamorphosis im Matrix-Theme](docs/images/matrix-convert.png)
+
+*Der Convert-Ring zeigt die verfügbaren Ausgabeformate.*
+
+![Zweite Seite des Tools-Rings von Metamorphosis im Matrix-Theme](docs/images/matrix-tools.png)
+
+*Über More gelangst du zur nächsten Seite mit Werkzeugen.*
 
 Reagiert der Ring nicht mehr, beende Metamorphosis im Tray-Menü über **Quit** und starte es erneut aus dem Launcher.
 
