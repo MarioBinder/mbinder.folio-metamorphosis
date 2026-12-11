@@ -80,6 +80,25 @@ printf '%s' '1.3.0' > "$config_dir/integration.version"
 
 Auf Omarchy wurden Rechtsklick und Drag-and-drop in einer isolierten Wayland-Sitzung mit Sway getestet. Der Rechtsklick hat auch nach einem Folio-Neustart zwei markierte PNG-Dateien als JPEG gespeichert. In der laufenden Hyprland-Konfiguration blieb `Shift` + `Super` + Linksklick frei. `Super` + Linksklick verschiebt dort weiterhin Fenster.
 
+## Drop Dock erneut öffnen und zurücksetzen
+
+Läuft Metamorphosis bereits, öffnet ein erneuter App-Start die Einstellungen. Den Ring findest du im Tray-Menü unter **Drop dock**.
+
+Bleibt der Ring nach einer Aktion leer, beende Metamorphosis im Tray-Menü über **Quit** und starte es erneut. So wird der Ring zurückgesetzt. Gespeicherte Einstellungen bleiben erhalten.
+
+Unter Hyprland kann das normale Dock-Fenster beim Aufklappen zu klein bleiben. Eine Mindestgröße nur für das Drop Dock gibt dem Ring Platz. Beispiel für Hyprland 0.57 mit Lua:
+
+```lua
+hl.window_rule({
+  match = { class = "^metamorphosis$", initial_title = "^Metamorphosis dock$" },
+  float = true,
+  size = { 600, 600 },
+  min_size = { 560, 560 },
+})
+```
+
+Die Regel kommt in `~/.config/hypr/hyprland.lua`. Lade die Konfiguration mit `hyprctl reload` neu und öffne das Dock erneut. [Hyprland-Fensterregeln](https://wiki.hypr.land/0.57.0/configuring/core/rules/window-rules/)
+
 ## Aktualisieren und entfernen
 
 Zum Aktualisieren Metamorphosis über das Tray-Menü beenden. Im Installationsblock `version` und `sha256` durch die Angaben des neuen Releases ersetzen und den Block erneut ausführen. Folio verwendet weiterhin denselben Startpfad. Danach kann das alte Versionsverzeichnis entfernt werden.
